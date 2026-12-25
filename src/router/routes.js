@@ -4,7 +4,12 @@ const routes = [
     component: () => import('@/layouts/MainLayout.vue'),
     children: [
       { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') }
+      { path: 'games', name: 'games', component: () => import('@/pages/SecondPage.vue') },
+      {
+        path: 'games/:id',
+        name: 'game-details',
+        component: () => import('@/pages/GameDetailsPage.vue'),
+      },
     ],
   },
 
@@ -13,7 +18,7 @@ const routes = [
   {
     path: '/:catchAll(.*)*',
     component: () => import('@/pages/ErrorNotFound.vue'),
-  }
+  },
 ]
 
 export default routes
