@@ -1,10 +1,27 @@
 <template>
-  <q-page class="flex flex-center">
+  <q-page class="q-pa-md">
+    <q-list>
+      <q-item
+        v-for="game in games"
+        :key="game.id"
+        :to="{ name: 'game-details', params: { id: game.id } }"
+      >
+        <q-item-section>{{ game.title }}</q-item-section>
+      </q-item>
+    </q-list>
     <q-btn color="secondary" to="/" label="На главную" no-caps />
-    <q-btn label="Открыть игру номер 7" :to="{ name: 'game-details', params: { id: '7' } }" />
   </q-page>
 </template>
 
 <script setup>
-//
+const games = [
+  {
+    id: 1,
+    title: 'Cyberpunk 2077',
+  },
+  {
+    id: 5,
+    title: 'Red Dead Redemption 2',
+  },
+]
 </script>
