@@ -8,6 +8,7 @@
     </q-card-section>
   </q-card>
 </template>
+
 <script setup>
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
 defineProps({
