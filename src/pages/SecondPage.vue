@@ -4,14 +4,7 @@
     <q-table :rows="games" :columns="columns" row-key="id" :filter="search" :grid="$q.screen.lt.md">
       <template #item="props">
         <div class="col-12 col-sm-6 q-pa-xs">
-          <q-card flat bordered>
-            <q-card-section>
-              <router-link :to="{ name: 'game-details', params: { id: props.row.id } }">
-                {{ props.row.title }}
-              </router-link>
-              <GameStatusBadge :status="props.row.status" />
-            </q-card-section>
-          </q-card>
+          <GameCard :game="props.row" />
         </div>
       </template>
       <template #body-cell-status="props">
@@ -34,6 +27,7 @@
 <script setup>
 import { ref } from 'vue'
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
+import GameCard from '@/components/GameCard.vue'
 const search = ref('')
 const games = [
   {
