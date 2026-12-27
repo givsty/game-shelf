@@ -1,5 +1,6 @@
 <template>
   <q-page class="q-pa-md">
+    <q-table :rows="games" :columns="columns" row-key="id" />
     <q-list>
       <q-item
         v-for="game in games"
@@ -22,6 +23,14 @@ const games = [
   {
     id: 5,
     title: 'Red Dead Redemption 2',
+  },
+]
+const columns = [
+  {
+    name: 'title',
+    label: 'Название',
+    field: 'title',
+    sortable: true,
   },
 ]
 </script>
