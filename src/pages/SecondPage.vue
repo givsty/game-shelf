@@ -1,6 +1,14 @@
 <template>
   <q-page class="q-pa-md">
-    <q-table :rows="games" :columns="columns" row-key="id" />
+    <q-table :rows="games" :columns="columns" row-key="id">
+      <template #body-cell-title="props">
+        <q-td :props="props">
+          <router-link :to="{ name: 'game-details', params: { id: props.row.id } }">
+            {{ props.row.title }}
+          </router-link>
+        </q-td>
+      </template>
+    </q-table>
     <q-list>
       <q-item
         v-for="game in games"
