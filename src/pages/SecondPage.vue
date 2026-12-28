@@ -43,6 +43,14 @@
               outlined
               :rules="[(value) => !!value.trim() || 'Введи название игры']"
             />
+            <q-select
+              v-model="newGameStatus"
+              :options="statusOptions"
+              label="Статус"
+              outlined
+              emit-value
+              map-options
+            />
             <q-banner v-if="saveError">{{ saveError }}</q-banner>
           </q-card-section>
 
@@ -73,7 +81,7 @@ const newGameTitle = ref('')
 const saving = ref(false)
 const saveError = ref('')
 
-async function saveGame(params) {
+async function saveGame() {
   if (saving.value) return
 
   saving.value = true
@@ -82,11 +90,12 @@ async function saveGame(params) {
   try {
     const saved = await gamesStore.addGames({
       title: newGameTitle.value.trim(),
-      status: 'planned',
+      status: newGameStatus.value,
     })
 
     if (saved) {
       newGameTitle.value = ''
+      newGameStatus.value = 'planned'
       addDialogOpen.value = false
     } else {
       saveError.value = 'Не удалось сохранить игру'
@@ -95,7 +104,13 @@ async function saveGame(params) {
     saving.value = false
   }
 }
-
+const newGameStatus = ref('planned')
+const statusOptions = [
+  { label: 'В планах', value: 'planned' },
+  { label: 'Играю', value: 'playing' },
+  { label: 'Пройдено', value: 'completed' },
+  { label: 'Заброшено', value: 'dropped' },
+]
 const columns = [
   {
     name: 'title',
