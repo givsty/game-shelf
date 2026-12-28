@@ -1,30 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { getGames } from '@/services/gamesApi'
 
 export const useGamesStore = defineStore('games', () => {
-  const games = ref([
-    {
-      id: 1,
-      title: 'Cyberpunk 2077',
-      status: 'playing',
-    },
-    {
-      id: 5,
-      title: 'Red Dead Redemption 2',
-      status: 'completed',
-    },
-    { id: 6, title: 'Call of Duty: Modern Warfare', status: 'playing' },
-    { id: 7, title: 'Ведьмак 3: Дикая Охота', status: 'planned' },
-    { id: 8, title: 'Grand Theft Auto V', status: 'completed' },
-    { id: 9, title: 'Elden Ring', status: 'playing' },
-    { id: 10, title: 'Dark Souls III', status: 'dropped' },
-    { id: 11, title: 'God of War', status: 'planned' },
-    { id: 12, title: 'Portal 2', status: 'completed' },
-    { id: 13, title: 'Hades', status: 'planned' },
-    { id: 14, title: 'DOOM Eternal', status: 'playing' },
-    { id: 15, title: 'Hollow Knight', status: 'completed' },
-  ])
-
+  const games = ref([])
+  const loading = ref(false)
+  const error = ref('')
   const totalGames = computed(() => games.value.length)
   const completedCount = computed(() => games.value.filter((e) => e.status === 'completed').length)
 
@@ -41,11 +22,16 @@ export const useGamesStore = defineStore('games', () => {
     Object.assign(game, changes)
     return true
   }
-  
+
   const removeGame = (id) => {
     const previousLength = games.value.length
     games.value = games.value.filter((game) => String(game.id) !== String(id))
     return games.value.length < previousLength
   }
-  return { games, totalGames, completedCount, addGames, updateGame, removeGame }
+
+  async function loadGames() {
+    games.value = await getGames()
+  }
+
+  return { games, totalGames, completedCount, addGames, updateGame, removeGame, loadGames }
 })

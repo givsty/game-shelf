@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@quasar/extras": "^2.1.0",
+    "axios": "^1.23.0",
     "pinia": "^4.1.1",
     "quasar": "^2.36.0",
     "vue": "^3.5.22",
@@ -28,6 +29,7 @@
     "eslint": "^10.8.0",
     "eslint-plugin-vue": "^10.8.0",
     "globals": "^17.4.0",
+    "json-server": "^0.17.4",
     "postcss": "^8.5.8",
     "prettier": "^3.8.1",
     "vite-plugin-checker": "^0.14.5",

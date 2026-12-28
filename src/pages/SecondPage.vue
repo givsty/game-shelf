@@ -25,13 +25,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
 import GameCard from '@/components/GameCard.vue'
 import { storeToRefs } from 'pinia'
 import { useGamesStore } from '@/stores/games.js'
 
 const gamesStore = useGamesStore()
+onMounted(() => gamesStore.loadGames())
 const { games } = storeToRefs(gamesStore)
 const search = ref('')
 
