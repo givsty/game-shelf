@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getGames } from '@/services/gamesApi'
+import { getGames, createGame } from '@/services/gamesApi'
 
 export const useGamesStore = defineStore('games', () => {
   const games = ref([])
@@ -9,9 +9,14 @@ export const useGamesStore = defineStore('games', () => {
   const totalGames = computed(() => games.value.length)
   const completedCount = computed(() => games.value.filter((e) => e.status === 'completed').length)
 
-  const addGames = ({ title, status }) => {
-    const id = Math.max(0, ...games.value.map((game) => game.id)) + 1
-    games.value.push({ id, title, status })
+  async function addGames({ title, status }) {
+    try {
+      const created = await createGame({ title, status })
+      games.value.push(created)
+      return true
+    } catch {
+      return false
+    }
   }
 
   const updateGame = (id, changes) => {
