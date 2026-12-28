@@ -1,5 +1,6 @@
 <template>
   <q-page class="q-pa-md">
+    <q-btn @click="addDialogOpen = true" label="Добавить игру" />
     <q-input v-model="search" label="Поиск по названию" />
     <q-banner v-if="error">{{ error }}</q-banner>
     <q-table
@@ -28,6 +29,19 @@
         </q-td>
       </template>
     </q-table>
+    <q-dialog v-model="addDialogOpen">
+      <q-dialog v-model="addDialogOpen">
+        <q-card>
+          <q-card-section>
+            <h2 class="text-h6 q-ma-none">Добавить игру</h2>
+          </q-card-section>
+
+          <q-card-actions align="right">
+            <q-btn flat label="Отмена" v-close-popup />
+          </q-card-actions>
+        </q-card>
+      </q-dialog>
+    </q-dialog>
     <q-btn color="secondary" to="/" label="На главную" no-caps />
   </q-page>
 </template>
@@ -43,6 +57,7 @@ const gamesStore = useGamesStore()
 
 const { games, loading, error } = storeToRefs(gamesStore)
 const search = ref('')
+const addDialogOpen = ref(false)
 
 const columns = [
   {
