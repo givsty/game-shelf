@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getGames, createGame, patchGame } from '@/services/gamesApi'
+import { getGames, createGame, patchGame, deleteGame } from '@/services/gamesApi'
 
 export const useGamesStore = defineStore('games', () => {
   const games = ref([])
@@ -33,10 +33,14 @@ export const useGamesStore = defineStore('games', () => {
     }
   }
 
-  const removeGame = (id) => {
-    const previousLength = games.value.length
-    games.value = games.value.filter((game) => String(game.id) !== String(id))
-    return games.value.length < previousLength
+  async function removeGame(id) {
+    try {
+      await deleteGame(id)
+      games.value = games.value.filter((game) => String(game.id) !== String(id))
+      return true
+    } catch {
+      return false
+    }
   }
 
   async function loadGames() {

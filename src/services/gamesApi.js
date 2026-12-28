@@ -19,3 +19,7 @@ export async function patchGame(id, changes) {
   const { data } = await api.patch(`/games/${id}`, changes)
   return data
 }
+
+export async function deleteGame(id) {
+  await api.delete(`/games/${id}`)
+}
