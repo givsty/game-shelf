@@ -30,17 +30,28 @@
       </template>
     </q-table>
     <q-dialog v-model="addDialogOpen">
-      <q-dialog v-model="addDialogOpen">
-        <q-card>
+      <q-card>
+        <q-card-section>
+          <h2 class="text-h6 q-ma-none">Добавить игру</h2>
+        </q-card-section>
+
+        <q-form @submit="saveGame">
           <q-card-section>
-            <h2 class="text-h6 q-ma-none">Добавить игру</h2>
+            <q-input
+              v-model="newGameTitle"
+              label="Название игры"
+              outlined
+              :rules="[(value) => !!value.trim() || 'Введи название игры']"
+            />
+            <q-banner v-if="saveError">{{ saveError }}</q-banner>
           </q-card-section>
 
           <q-card-actions align="right">
             <q-btn flat label="Отмена" v-close-popup />
+            <q-btn type="submit" color="primary" label="Сохранить" :loading="saving" />
           </q-card-actions>
-        </q-card>
-      </q-dialog>
+        </q-form>
+      </q-card>
     </q-dialog>
     <q-btn color="secondary" to="/" label="На главную" no-caps />
   </q-page>
@@ -58,6 +69,32 @@ const gamesStore = useGamesStore()
 const { games, loading, error } = storeToRefs(gamesStore)
 const search = ref('')
 const addDialogOpen = ref(false)
+const newGameTitle = ref('')
+const saving = ref(false)
+const saveError = ref('')
+
+async function saveGame(params) {
+  if (saving.value) return
+
+  saving.value = true
+  saveError.value = ''
+
+  try {
+    const saved = await gamesStore.addGames({
+      title: newGameTitle.value.trim(),
+      status: 'planned',
+    })
+
+    if (saved) {
+      newGameTitle.value = ''
+      addDialogOpen.value = false
+    } else {
+      saveError.value = 'Не удалось сохранить игру'
+    }
+  } finally {
+    saving.value = false
+  }
+}
 
 const columns = [
   {
