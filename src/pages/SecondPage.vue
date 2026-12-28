@@ -28,29 +28,13 @@
 import { ref } from 'vue'
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
 import GameCard from '@/components/GameCard.vue'
+import { storeToRefs } from 'pinia'
+import { useGamesStore } from '@/stores/games.js'
+
+const gamesStore = useGamesStore()
+const { games } = storeToRefs(gamesStore)
 const search = ref('')
-const games = [
-  {
-    id: 1,
-    title: 'Cyberpunk 2077',
-    status: 'playing',
-  },
-  {
-    id: 5,
-    title: 'Red Dead Redemption 2',
-    status: 'completed',
-  },
-  { id: 6, title: 'Call of Duty: Modern Warfare', status: 'playing' },
-  { id: 7, title: 'Ведьмак 3: Дикая Охота', status: 'planned' },
-  { id: 8, title: 'Grand Theft Auto V', status: 'completed' },
-  { id: 9, title: 'Elden Ring', status: 'playing' },
-  { id: 10, title: 'Dark Souls III', status: 'dropped' },
-  { id: 11, title: 'God of War', status: 'planned' },
-  { id: 12, title: 'Portal 2', status: 'completed' },
-  { id: 13, title: 'Hades', status: 'planned' },
-  { id: 14, title: 'DOOM Eternal', status: 'playing' },
-  { id: 15, title: 'Hollow Knight', status: 'completed' },
-]
+
 const columns = [
   {
     name: 'title',
