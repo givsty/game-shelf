@@ -1,7 +1,15 @@
 <template>
   <q-page class="q-pa-md">
     <q-input v-model="search" label="Поиск по названию" />
-    <q-table :rows="games" :columns="columns" row-key="id" :filter="search" :grid="$q.screen.lt.md">
+    <q-banner v-if="error">{{ error }}</q-banner>
+    <q-table
+      :rows="games"
+      :columns="columns"
+      row-key="id"
+      :filter="search"
+      :grid="$q.screen.lt.md"
+      :loading="loading"
+    >
       <template #item="props">
         <div class="col-12 col-sm-6 q-pa-xs">
           <GameCard :game="props.row" />
@@ -25,15 +33,15 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
 import GameCard from '@/components/GameCard.vue'
 import { storeToRefs } from 'pinia'
 import { useGamesStore } from '@/stores/games.js'
 
 const gamesStore = useGamesStore()
-onMounted(() => gamesStore.loadGames())
-const { games } = storeToRefs(gamesStore)
+
+const { games, loading, error } = storeToRefs(gamesStore)
 const search = ref('')
 
 const columns = [

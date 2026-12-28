@@ -31,7 +31,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { useGamesStore } from '@/stores/games'
+import { ref, onMounted } from 'vue'
+const store = useGamesStore()
+onMounted(() => store.loadGames())
 
 const leftDrawerOpen = ref(false)
 

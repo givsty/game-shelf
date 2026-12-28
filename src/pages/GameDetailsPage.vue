@@ -1,7 +1,11 @@
 <template>
   <q-page>
-    <h2>{{ selectedGame?.title ?? 'Игра не найдена' }}</h2>
-    <GameStatusBadge v-if="selectedGame" :status="selectedGame.status" />
+    <p v-if="loading">Загрузка…</p>
+    <q-banner v-else-if="error">{{ error }}</q-banner>
+    <template v-else>
+      <h2>{{ selectedGame?.title ?? 'Игра не найдена' }}</h2>
+      <GameStatusBadge v-if="selectedGame" :status="selectedGame.status" />
+    </template>
     <q-btn @click="goToGames" label="К списку игр" />
   </q-page>
 </template>
@@ -16,7 +20,7 @@ import GameStatusBadge from '@/components/GameStatusBadge.vue'
 const route = useRoute()
 const router = useRouter()
 const gamesStore = useGamesStore()
-const { games } = storeToRefs(gamesStore)
+const { games, loading, error } = storeToRefs(gamesStore)
 const selectedGame = computed(() => games.value.find((game) => String(game.id) === route.params.id))
 
 const goToGames = () => router.push({ name: 'games' })

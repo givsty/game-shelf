@@ -30,8 +30,26 @@ export const useGamesStore = defineStore('games', () => {
   }
 
   async function loadGames() {
-    games.value = await getGames()
+    loading.value = true
+    error.value = ''
+    try {
+      games.value = await getGames()
+    } catch {
+      error.value = 'Не удалось загрузить игры'
+    } finally {
+      loading.value = false
+    }
   }
 
-  return { games, totalGames, completedCount, addGames, updateGame, removeGame, loadGames }
+  return {
+    games,
+    totalGames,
+    completedCount,
+    addGames,
+    updateGame,
+    removeGame,
+    loadGames,
+    loading,
+    error,
+  }
 })
