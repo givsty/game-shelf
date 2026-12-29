@@ -133,6 +133,15 @@
       "hoursPlayed": 24,
       "platform": "PC",
       "id": 29
+    },
+    {
+      "title": "gothic",
+      "status": "planned",
+      "completedAt": null,
+      "genre": "RPG",
+      "hoursPlayed": 13,
+      "platform": "PC",
+      "id": 30
     }
   ]
 }

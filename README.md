@@ -1,39 +1,42 @@
-# GameShelf (game-shelf)
+# GameShelf
 
-## Install the dependencies
+GameShelf — учебная библиотека видеоигр на Vue 3, Quasar и Pinia. В ней можно добавлять, редактировать и удалять игры, искать и фильтровать их, открывать детали и смотреть статистику. Данные хранятся в `db.json` и доступны через JSON Server.
 
-```bash
-pnpm install
-# or: yarn/npm/bun install
-```
+## Локальный запуск
 
-### Start the app in development mode (HMR, error reporting, etc.)
+Понадобятся Node.js 22.22.0 или новее в ветке 22 либо Node.js 24, а также npm.
 
-```bash
-quasar dev
-```
-
-### Format & Lint the files
+Установите зависимости в корне проекта:
 
 ```bash
-pnpm run lint
-# or: yarn/npm/bun run lint
+npm install
 ```
 
-...or just check formatting & linting:
+В первом терминале запустите API и оставьте его работать:
 
 ```bash
-pnpm run lint:check
-# or: yarn/npm/bun run lint:check
+npx json-server --watch db.json --port 3000
 ```
 
-### Build the app for production
+Во втором терминале запустите приложение:
 
 ```bash
-quasar build
+npm run dev
 ```
 
-### Customize the configuration
+Откройте адрес из вывода Quasar. Обычно это http://localhost:9000.
 
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).
-# game-shelf
+## Учебный вход
+
+- Логин — `player`
+- Пароль — `demo123`
+
+Вход используется для демонстрации защиты маршрутов. Храните в библиотеке только тестовые данные.
+
+## Сборка
+
+```bash
+npm run build
+```
+
+Готовые файлы SPA появятся в `dist/spa`. Для работы приложения нужен JSON Server на порту 3000.
