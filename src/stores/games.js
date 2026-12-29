@@ -9,9 +9,9 @@ export const useGamesStore = defineStore('games', () => {
   const totalGames = computed(() => games.value.length)
   const completedCount = computed(() => games.value.filter((e) => e.status === 'completed').length)
 
-  async function addGames({ title, status }) {
+  async function addGames(game) {
     try {
-      const created = await createGame({ title, status })
+      const created = await createGame(game)
       games.value.push(created)
       return true
     } catch {

@@ -21,6 +21,19 @@
           <GameStatusBadge :status="props.row.status" />
         </q-td>
       </template>
+
+      <template #body-cell-genre="props">
+        <q-td :props="props">
+          <GameGenre v-if="props.row.genre" :genre="props.row.genre" />
+          <span v-else>—</span>
+        </q-td>
+      </template>
+      <template #body-cell-platform="props">
+        <q-td :props="props">
+          <GamePlatrorm v-if="props.row.platform" :platform="props.row.platform" />
+          <span v-else>—</span>
+        </q-td>
+      </template>
       <template #body-cell-title="props">
         <q-td :props="props">
           <router-link :to="{ name: 'game-details', params: { id: props.row.id } }">
@@ -53,6 +66,46 @@
               emit-value
               map-options
             />
+            <q-select
+              v-model="newGameGenre"
+              :options="genreOptions"
+              label="Жанр"
+              outlined
+              emit-value
+              map-options
+              :rules="[(value) => !!value || 'Выбери жанр']"
+            />
+            <q-select
+              v-model="newGamePlatform"
+              :options="platformOptions"
+              label="Платформа"
+              outlined
+              emit-value
+              map-options
+              :rules="[(value) => !!value || 'Выбери платформу']"
+            />
+            <q-input
+              v-model.number="newGameHours"
+              type="number"
+              label="Количество часов"
+              outlined
+              min="0"
+              step="any"
+              :rules="[
+                (value) =>
+                  (value != null &&
+                    value !== '' &&
+                    Number.isFinite(Number(value)) &&
+                    Number(value) >= 0) ||
+                  'Введи число от 0 и больше',
+              ]"
+            />
+            <q-date
+              v-if="newGameStatus === 'completed'"
+              v-model="newGameCompletedAt"
+              mask="YYYY-MM-DD"
+              title="Дата завершения"
+            />
             <q-banner v-if="saveError">{{ saveError }}</q-banner>
           </q-card-section>
 
@@ -74,6 +127,8 @@ import GameCard from '@/components/GameCard.vue'
 import { storeToRefs } from 'pinia'
 import { useGamesStore } from '@/stores/games.js'
 import { useQuasar } from 'quasar'
+import GameGenre from '@/components/GameGenre.vue'
+import GamePlatrorm from '@/components/GamePlatrorm.vue'
 
 const $q = useQuasar()
 const gamesStore = useGamesStore()
@@ -82,11 +137,19 @@ const { games, loading, error } = storeToRefs(gamesStore)
 const search = ref('')
 const addDialogOpen = ref(false)
 const newGameTitle = ref('')
+const newGameGenre = ref(null)
+const newGamePlatform = ref(null)
+const newGameHours = ref(0)
 const saving = ref(false)
 const saveError = ref('')
 const editingId = ref(null)
+const newGameCompletedAt = ref(null)
 
 const openAddDialog = () => {
+  newGameCompletedAt.value = null
+  newGameGenre.value = null
+  newGamePlatform.value = null
+  newGameHours.value = 0
   editingId.value = null
   newGameTitle.value = ''
   newGameStatus.value = 'planned'
@@ -95,6 +158,10 @@ const openAddDialog = () => {
 }
 
 const openEditDialog = (game) => {
+  newGameGenre.value = game.genre ?? null
+  newGamePlatform.value = game.platform ?? null
+  newGameHours.value = game.hoursPlayed ?? 0
+  newGameCompletedAt.value = game.completedAt ?? null
   editingId.value = game.id
   newGameTitle.value = game.title
   newGameStatus.value = game.status
@@ -105,13 +172,20 @@ const openEditDialog = (game) => {
 async function saveGame() {
   if (saving.value) return
 
+  if (newGameStatus.value === 'completed' && !newGameCompletedAt.value) {
+    saveError.value = 'Выбери дату завершения игры'
+    return
+  }
   saving.value = true
   saveError.value = ''
-
   try {
     const changes = {
       title: newGameTitle.value.trim(),
       status: newGameStatus.value,
+      completedAt: newGameStatus.value === 'completed' ? newGameCompletedAt.value : null,
+      genre: newGameGenre.value,
+      hoursPlayed: newGameHours.value,
+      platform: newGamePlatform.value,
     }
     const saved =
       editingId.value === null
@@ -122,8 +196,13 @@ async function saveGame() {
       newGameTitle.value = ''
       newGameStatus.value = 'planned'
       addDialogOpen.value = false
+      $q.notify({
+        type: 'positive',
+        message: editingId.value === null ? 'Игра добавлена' : 'Изменения сохранены',
+      })
     } else {
       saveError.value = 'Не удалось сохранить игру'
+      $q.notify({ type: 'negative', message: saveError.value })
     }
   } finally {
     saving.value = false
@@ -143,11 +222,27 @@ const confirmRemoveGame = (game) => {
   })
 }
 const newGameStatus = ref('planned')
+
 const statusOptions = [
   { label: 'В планах', value: 'planned' },
   { label: 'Играю', value: 'playing' },
   { label: 'Пройдено', value: 'completed' },
   { label: 'Заброшено', value: 'dropped' },
+]
+
+const genreOptions = [
+  { label: 'Экшен', value: 'Action' },
+  { label: 'РПГ', value: 'RPG' },
+  { label: 'Стратегия', value: 'Strategy' },
+  { label: 'Приключение', value: 'Adventure' },
+  { label: 'Головоломка', value: 'Puzzle' },
+]
+
+const platformOptions = [
+  { label: 'ПК', value: 'PC' },
+  { label: 'Консоль', value: 'Console' },
+  { label: 'Nintendo Switch', value: 'Switch' },
+  { label: 'Мобильные устройства', value: 'Mobile' },
 ]
 const columns = [
   {
@@ -157,5 +252,8 @@ const columns = [
     sortable: true,
   },
   { name: 'status', label: 'Статус', field: 'status' },
+  { name: 'genre', label: 'Жанр', field: 'genre' },
+  { name: 'platform', label: 'Платформа', field: 'platform' },
+  { name: 'hoursPlayed', label: 'Количество часов', field: 'hoursPlayed' },
 ]
 </script>

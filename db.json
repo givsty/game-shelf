@@ -3,7 +3,11 @@
     {
       "id": 5,
       "title": "Red Dead Redemption 2",
-      "status": "completed"
+      "status": "planned",
+      "genre": "Action",
+      "hoursPlayed": 21,
+      "newGamePlatform": "PC",
+      "platform": "Switch"
     },
     {
       "id": 6,
@@ -11,29 +15,18 @@
       "status": "completed"
     },
     {
-      "id": 7,
-      "title": "Ведьмак 3: Дикая Охота",
-      "status": "planned"
-    },
-    {
       "id": 8,
       "title": "Grand Theft Auto V",
       "status": "completed"
     },
     {
-      "id": 9,
-      "title": "Elden Ring",
-      "status": "playing"
-    },
-    {
-      "id": 10,
-      "title": "Dark Souls III",
-      "status": "dropped"
-    },
-    {
       "id": 11,
       "title": "God of War",
-      "status": "planned"
+      "status": "planned",
+      "completedAt": null,
+      "genre": "Action",
+      "hoursPlayed": 0,
+      "platform": "Console"
     },
     {
       "id": 12,
@@ -79,6 +72,67 @@
       "title": "half life 2",
       "status": "completed",
       "id": 20
+    },
+    {
+      "title": "skyrim",
+      "status": "playing",
+      "id": 21
+    },
+    {
+      "title": "фафафа",
+      "status": "planned",
+      "id": 22
+    },
+    {
+      "title": "Clash of clans",
+      "status": "planned",
+      "genre": "Strategy",
+      "id": 23
+    },
+    {
+      "title": "Clash of clans",
+      "status": "planned",
+      "genre": "RPG",
+      "id": 24
+    },
+    {
+      "title": "Call of duty",
+      "status": "planned",
+      "genre": "Strategy",
+      "id": 25
+    },
+    {
+      "title": "aasfafaf",
+      "status": "planned",
+      "genre": "Action",
+      "hoursPlayed": 1241412414,
+      "id": 26
+    },
+    {
+      "title": "Probably stone",
+      "status": "planned",
+      "genre": "Strategy",
+      "hoursPlayed": 15,
+      "platform": "Console",
+      "id": 27
+    },
+    {
+      "title": "safsaf",
+      "status": "completed",
+      "completedAt": "2026-12-30",
+      "genre": "Action",
+      "hoursPlayed": 0,
+      "platform": "Console",
+      "id": 28
+    },
+    {
+      "title": "Cs2",
+      "status": "playing",
+      "completedAt": null,
+      "genre": "Action",
+      "hoursPlayed": 23,
+      "platform": "PC",
+      "id": 29
     }
   ]
 }

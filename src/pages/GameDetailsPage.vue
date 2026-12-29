@@ -10,6 +10,9 @@
     <template v-else>
       <h2>{{ selectedGame?.title ?? 'Игра не найдена' }}</h2>
       <GameStatusBadge v-if="selectedGame" :status="selectedGame.status" />
+      <p v-if="selectedGame?.status === 'completed' && selectedGame.completedAt">
+        Дата завершения: {{ selectedGame.completedAt }}
+      </p>
     </template>
     <q-btn @click="goToGames" label="К списку игр" />
   </q-page>
