@@ -1,11 +1,6 @@
 {
   "games": [
     {
-      "id": 1,
-      "title": "Cyberpunk 2077",
-      "status": "playing"
-    },
-    {
       "id": 5,
       "title": "Red Dead Redemption 2",
       "status": "completed"
@@ -13,7 +8,7 @@
     {
       "id": 6,
       "title": "Call of Duty: Modern Warfare",
-      "status": "playing"
+      "status": "completed"
     },
     {
       "id": 7,
