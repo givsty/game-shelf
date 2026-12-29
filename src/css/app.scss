@@ -1,1 +1,34 @@
-// app global css
+:root {
+  --shelf-background: #111023;
+  --shelf-surface: #211d37;
+  --shelf-surface-muted: #2a2443;
+  --shelf-border: #504466;
+  --shelf-text: #f5f0ff;
+  --shelf-muted: #d3cae5;
+  --shelf-link: #dbc5ff;
+  --shelf-danger: #ff9aaf;
+}
+
+body {
+  background:
+    linear-gradient(rgba(12, 16, 34, 0.45), rgba(12, 16, 34, 0.16)),
+    url('../assets/games-library-background.jpg') center / cover no-repeat fixed,
+    var(--shelf-background);
+  background-attachment: fixed;
+}
+
+#q-app {
+  color: var(--shelf-text);
+}
+
+.shelf-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.shelf-panel {
+  border: 1px solid var(--shelf-border);
+  border-radius: 12px;
+  background-color: var(--shelf-surface);
+  color: var(--shelf-text);
+}

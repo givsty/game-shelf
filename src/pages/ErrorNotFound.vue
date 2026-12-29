@@ -1,23 +1,9 @@
 <template>
-  <div class="fullscreen bg-blue text-white text-center q-pa-md flex flex-center">
-    <div>
-      <div style="font-size: 30vh">
-        404
-      </div>
-
-      <div class="text-h2" style="opacity:.4">
-        Oops. Nothing here...
-      </div>
-
-      <q-btn
-        class="q-mt-xl"
-        color="white"
-        text-color="blue"
-        unelevated
-        to="/"
-        label="Go Home"
-        no-caps
-      />
+  <main class="shelf-screen flex flex-center q-pa-md text-center">
+    <div class="shelf-panel q-pa-lg">
+      <h1 class="text-h2 text-weight-bold q-mt-none q-mb-sm">404</h1>
+      <p class="text-h6 q-mb-lg">Страница не найдена</p>
+      <q-btn color="primary" unelevated to="/" label="На главную" no-caps />
     </div>
-  </div>
+  </main>
 </template>

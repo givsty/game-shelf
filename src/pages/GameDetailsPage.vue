@@ -1,20 +1,26 @@
 <template>
-  <q-page>
-    <p v-if="loading">Загрузка…</p>
-    <q-banner v-else-if="error">
-      {{ error }}
-      <template #action>
-        <q-btn flat label="Повторить загрузку" @click="retry" />
+  <q-page class="q-pa-md">
+    <section class="shelf-panel game-details q-pa-lg">
+      <p v-if="loading">Загрузка…</p>
+      <q-banner v-else-if="error" class="shelf-panel">
+        {{ error }}
+        <template #action>
+          <q-btn flat label="Повторить загрузку" @click="retry" />
+        </template>
+      </q-banner>
+      <template v-else>
+        <h1 class="text-h4 text-weight-bold q-mt-none q-mb-md">
+          {{ selectedGame?.title ?? 'Игра не найдена' }}
+        </h1>
+        <GameStatusBadge v-if="selectedGame" :status="selectedGame.status" />
+        <p v-if="selectedGame?.status === 'completed' && selectedGame.completedAt" class="q-mt-md">
+          Дата завершения: {{ selectedGame.completedAt }}
+        </p>
       </template>
-    </q-banner>
-    <template v-else>
-      <h2>{{ selectedGame?.title ?? 'Игра не найдена' }}</h2>
-      <GameStatusBadge v-if="selectedGame" :status="selectedGame.status" />
-      <p v-if="selectedGame?.status === 'completed' && selectedGame.completedAt">
-        Дата завершения: {{ selectedGame.completedAt }}
-      </p>
-    </template>
-    <q-btn @click="goToGames" label="К списку игр" />
+      <div class="q-mt-lg">
+        <q-btn color="primary" no-caps label="К списку игр" @click="goToGames" />
+      </div>
+    </section>
   </q-page>
 </template>
 
@@ -31,3 +37,9 @@ const selectedGame = computed(() => games.value.find((game) => String(game.id) =
 
 const goToGames = () => router.push({ name: 'games' })
 </script>
+
+<style scoped>
+.game-details {
+  max-width: 720px;
+}
+</style>

@@ -1,47 +1,90 @@
 <template>
   <q-page class="q-pa-md">
-    <q-btn @click="openAddDialog" label="Добавить игру" />
-    <q-input v-model="search" label="Поиск по названию" />
-    <q-select
-      v-model="statusFilter"
-      :options="statusOptions"
-      label="Фильтр по статусу"
-      outlined
-      clearable
-      emit-value
-      map-options
-    />
-    <q-select
-      v-model="genreFilter"
-      :options="genreOptions"
-      label="Фильтр по жанру"
-      outlined
-      clearable
-      emit-value
-      map-options
-    />
-    <q-select
-      v-model="platformFilter"
-      :options="platformOptions"
-      label="Фильтр по платформе"
-      outlined
-      clearable
-      emit-value
-      map-options
-    />
-    <q-banner v-if="error">
+    <header class="library-heading">
+      <h1>Библиотека игр</h1>
+      <q-btn
+        unelevated
+        no-caps
+        color="primary"
+        icon="add"
+        label="Добавить игру"
+        @click="openAddDialog"
+      />
+    </header>
+
+    <div class="library-filters">
+      <div class="row q-col-gutter-md">
+        <div class="col-12 col-sm-6 col-md-3">
+          <q-input v-model="search" label="Поиск по названию" dark outlined dense clearable>
+            <template #prepend>
+              <q-icon name="search" />
+            </template>
+          </q-input>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <q-select
+            v-model="statusFilter"
+            :options="statusOptions"
+            label="Статус"
+            dark
+            outlined
+            dense
+            clearable
+            emit-value
+            map-options
+          />
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <q-select
+            v-model="genreFilter"
+            :options="genreOptions"
+            label="Жанр"
+            dark
+            outlined
+            dense
+            clearable
+            emit-value
+            map-options
+          />
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+          <q-select
+            v-model="platformFilter"
+            :options="platformOptions"
+            label="Платформа"
+            dark
+            outlined
+            dense
+            clearable
+            emit-value
+            map-options
+          />
+        </div>
+      </div>
+    </div>
+
+    <q-banner v-if="error" class="shelf-panel q-mb-md">
       {{ error }}
       <template #action>
         <q-btn flat label="Повторить загрузку" @click="retry" />
       </template>
     </q-banner>
     <q-table
+      class="library-table"
+      dark
+      flat
+      bordered
       :rows="filteredGames"
       :columns="columns"
       row-key="id"
       :filter="search"
       :grid="$q.screen.lt.md"
       :loading="loading"
+      :no-data-label="
+        games.length ? 'Игры по заданным условиям не найдены' : 'В библиотеке пока нет игр'
+      "
+      no-results-label="Игры по заданным условиям не найдены"
+      rows-per-page-label="Игр на странице:"
     >
       <template #item="props">
         <div class="col-12 col-sm-6 q-pa-xs">
@@ -68,16 +111,30 @@
       </template>
       <template #body-cell-title="props">
         <q-td :props="props">
-          <router-link :to="{ name: 'game-details', params: { id: props.row.id } }">
+          <router-link
+            class="game-title"
+            :to="{ name: 'game-details', params: { id: props.row.id } }"
+          >
             {{ props.row.title }}
           </router-link>
-          <q-btn flat label="Редактировать" @click="openEditDialog(props.row)" />
-          <q-btn flat color="negative" label="Удалить" @click="confirmRemoveGame(props.row)" />
+        </q-td>
+      </template>
+      <template #body-cell-actions="props">
+        <q-td :props="props">
+          <q-btn flat dense no-caps label="Редактировать" @click="openEditDialog(props.row)" />
+          <q-btn
+            flat
+            dense
+            no-caps
+            class="library-remove q-ml-sm"
+            label="Удалить"
+            @click="confirmRemoveGame(props.row)"
+          />
         </q-td>
       </template>
     </q-table>
     <q-dialog v-model="addDialogOpen">
-      <q-card>
+      <q-card class="text-dark">
         <q-card-section>
           {{ editingId === null ? 'Добавить игру' : 'Редактировать игру' }}
         </q-card-section>
@@ -148,7 +205,7 @@
         </q-form>
       </q-card>
     </q-dialog>
-    <q-btn color="secondary" to="/" label="На главную" no-caps />
+    <q-btn class="q-mt-md" color="secondary" to="/" label="На главную" no-caps />
   </q-page>
 </template>
 
@@ -291,11 +348,83 @@ const columns = [
     name: 'title',
     label: 'Название',
     field: 'title',
+    align: 'left',
     sortable: true,
   },
-  { name: 'status', label: 'Статус', field: 'status' },
-  { name: 'genre', label: 'Жанр', field: 'genre' },
-  { name: 'platform', label: 'Платформа', field: 'platform' },
-  { name: 'hoursPlayed', label: 'Количество часов', field: 'hoursPlayed' },
+  { name: 'status', label: 'Статус', field: 'status', align: 'left' },
+  { name: 'genre', label: 'Жанр', field: 'genre', align: 'left' },
+  { name: 'platform', label: 'Платформа', field: 'platform', align: 'left' },
+  { name: 'hoursPlayed', label: 'Часы', field: 'hoursPlayed', align: 'right', sortable: true },
+  { name: 'actions', label: 'Действия', field: () => '', align: 'right' },
 ]
 </script>
+
+<style scoped>
+.library-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+
+.library-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 2px 6px rgba(12, 16, 34, 0.85);
+}
+
+.library-filters {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--shelf-border);
+  border-radius: 12px;
+  background-color: var(--shelf-surface);
+}
+
+.library-table {
+  border-color: var(--shelf-border);
+  border-radius: 12px;
+  background-color: var(--shelf-surface);
+  color: var(--shelf-text);
+}
+
+.library-table.q-table--grid {
+  background-color: transparent;
+}
+
+.library-table :deep(thead th) {
+  background-color: #372c51;
+  color: var(--shelf-text);
+  font-weight: 700;
+}
+
+.library-table :deep(tbody tr:nth-child(even)) {
+  background-color: var(--shelf-surface-muted);
+}
+
+.library-table :deep(.q-table__bottom),
+.library-table :deep(.q-table__bottom--nodata) {
+  border-radius: 0 0 12px 12px;
+  background-color: var(--shelf-surface);
+}
+
+.game-title {
+  color: var(--shelf-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.library-remove {
+  color: var(--shelf-danger);
+}
+
+.game-title:hover,
+.game-title:focus-visible {
+  text-decoration: underline;
+}
+</style>

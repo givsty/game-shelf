@@ -1,10 +1,11 @@
 <template>
-  <main class="q-pa-md">
-    <q-form @submit="submitLogin">
-      <q-input v-model="username" label="Логин" />
-      <q-input v-model="password" label="Пароль" type="password" />
-      <q-banner v-if="error">{{ error }}</q-banner>
-      <q-btn type="submit" label="Войти" />
+  <main class="shelf-screen flex flex-center q-pa-md">
+    <q-form class="shelf-panel login-form q-pa-lg" @submit="submitLogin">
+      <h1 class="text-h4 text-weight-bold q-ma-none">Вход в GameShelf</h1>
+      <q-input v-model="username" label="Логин" dark outlined />
+      <q-input v-model="password" label="Пароль" type="password" dark outlined />
+      <p v-if="error" class="login-error q-ma-none" role="alert">{{ error }}</p>
+      <q-btn class="full-width" color="primary" unelevated no-caps type="submit" label="Войти" />
     </q-form>
   </main>
 </template>
@@ -44,3 +45,15 @@ const submitLogin = () => {
   router.replace({ name: 'games' })
 }
 </script>
+
+<style scoped>
+.login-form {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 400px);
+}
+
+.login-error {
+  color: var(--shelf-danger);
+}
+</style>

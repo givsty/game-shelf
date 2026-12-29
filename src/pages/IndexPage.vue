@@ -1,8 +1,10 @@
 <template>
-  <q-page class="flex flex-center">
-    <div class="column items-center">
-      <h1>Моя библиотека</h1>
-      <h2>Всего игр - {{ totalGames }} Пройдено игр - {{ completedCount }}</h2>
+  <q-page class="flex flex-center q-pa-md">
+    <div class="shelf-panel column items-center text-center q-pa-lg">
+      <h1 class="text-h4 text-weight-bold q-mt-none q-mb-md">Моя библиотека</h1>
+      <p class="text-subtitle1 q-mb-none">
+        Всего игр: {{ totalGames }} · Пройдено: {{ completedCount }}
+      </p>
       <q-btn
         class="q-mt-md"
         color="primary"
