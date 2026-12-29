@@ -2,9 +2,41 @@
   <q-page class="q-pa-md">
     <q-btn @click="openAddDialog" label="Добавить игру" />
     <q-input v-model="search" label="Поиск по названию" />
-    <q-banner v-if="error">{{ error }}</q-banner>
+    <q-select
+      v-model="statusFilter"
+      :options="statusOptions"
+      label="Фильтр по статусу"
+      outlined
+      clearable
+      emit-value
+      map-options
+    />
+    <q-select
+      v-model="genreFilter"
+      :options="genreOptions"
+      label="Фильтр по жанру"
+      outlined
+      clearable
+      emit-value
+      map-options
+    />
+    <q-select
+      v-model="platformFilter"
+      :options="platformOptions"
+      label="Фильтр по платформе"
+      outlined
+      clearable
+      emit-value
+      map-options
+    />
+    <q-banner v-if="error">
+      {{ error }}
+      <template #action>
+        <q-btn flat label="Повторить загрузку" @click="retry" />
+      </template>
+    </q-banner>
     <q-table
-      :rows="games"
+      :rows="filteredGames"
       :columns="columns"
       row-key="id"
       :filter="search"
@@ -121,20 +153,20 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
 import GameCard from '@/components/GameCard.vue'
-import { storeToRefs } from 'pinia'
-import { useGamesStore } from '@/stores/games.js'
 import { useQuasar } from 'quasar'
 import GameGenre from '@/components/GameGenre.vue'
 import GamePlatrorm from '@/components/GamePlatrorm.vue'
+import { useGamesData } from '@/composables/useGameData'
 
 const $q = useQuasar()
-const gamesStore = useGamesStore()
-
-const { games, loading, error } = storeToRefs(gamesStore)
+const { gamesStore, games, loading, error, retry } = useGamesData()
 const search = ref('')
+const statusFilter = ref(null)
+const genreFilter = ref(null)
+const platformFilter = ref(null)
 const addDialogOpen = ref(false)
 const newGameTitle = ref('')
 const newGameGenre = ref(null)
@@ -144,6 +176,16 @@ const saving = ref(false)
 const saveError = ref('')
 const editingId = ref(null)
 const newGameCompletedAt = ref(null)
+
+const filteredGames = computed(() => {
+  return games.value.filter((game) => {
+    const matchesStatus = !statusFilter.value || game.status === statusFilter.value
+    const matchesGenre = !genreFilter.value || game.genre === genreFilter.value
+    const matchesPlatform = !platformFilter.value || game.platform === platformFilter.value
+
+    return matchesStatus && matchesGenre && matchesPlatform
+  })
+})
 
 const openAddDialog = () => {
   newGameCompletedAt.value = null

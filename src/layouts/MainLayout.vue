@@ -1,6 +1,7 @@
 <template>
   <q-layout view="lHh Lpr lFf">
     <q-header elevated>
+      <q-btn flat label="Выйти" @click="logout" />
       <q-toolbar>
         <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
@@ -32,13 +33,23 @@
 
 <script setup>
 import { useGamesStore } from '@/stores/games'
+import { useAuthStore } from '@/stores/auth'
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+
 const store = useGamesStore()
+const router = useRouter()
+const authStore = useAuthStore()
 onMounted(() => store.loadGames())
 
 const leftDrawerOpen = ref(false)
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value
+}
+
+function logout() {
+  authStore.logout()
+  router.replace({ name: 'login' })
 }
 </script>

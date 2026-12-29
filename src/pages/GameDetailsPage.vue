@@ -4,7 +4,7 @@
     <q-banner v-else-if="error">
       {{ error }}
       <template #action>
-        <q-btn flat label="Повторить загрузку" @click="gamesStore.loadGames()" />
+        <q-btn flat label="Повторить загрузку" @click="retry" />
       </template>
     </q-banner>
     <template v-else>
@@ -21,14 +21,12 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
 import { computed } from 'vue'
-import { storeToRefs } from 'pinia'
-import { useGamesStore } from '@/stores/games.js'
+import { useGamesData } from '@/composables/useGameData'
 import GameStatusBadge from '@/components/GameStatusBadge.vue'
 
+const { games, loading, error, retry } = useGamesData()
 const route = useRoute()
 const router = useRouter()
-const gamesStore = useGamesStore()
-const { games, loading, error } = storeToRefs(gamesStore)
 const selectedGame = computed(() => games.value.find((game) => String(game.id) === route.params.id))
 
 const goToGames = () => router.push({ name: 'games' })

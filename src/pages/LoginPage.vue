@@ -11,15 +11,17 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+
 import { useAuthStore } from '@/stores/auth'
 
+const route = useRoute()
+const router = useRouter()
 const username = ref('')
 const password = ref('')
 const error = ref('')
 
 const authStore = useAuthStore()
-const router = useRouter()
 
 const submitLogin = () => {
   if (!authStore.login(username.value, password.value)) {
@@ -28,6 +30,17 @@ const submitLogin = () => {
   }
 
   error.value = ''
+  const redirect = route.query.redirect
+
+  if (
+    typeof redirect === 'string' &&
+    redirect.startsWith('/') &&
+    router.resolve(redirect).meta.requiresAuth
+  ) {
+    router.replace(redirect)
+    return
+  }
+
   router.replace({ name: 'games' })
 }
 </script>
